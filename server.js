@@ -26,7 +26,7 @@ if (db.prepare('SELECT COUNT(*) AS c FROM orders').get().c == 0) {
   ins.run('Anh Dũng', '0901000111', 'wash', 3, 45000, 'delivered', day(-2), day(0), day(0));
   ins.run('Chị Mai', '0901000222', 'wash_iron', 2, 60000, 'ready', day(-2), day(0), null);
   ins.run('Bác Tâm', '0901000333', 'wash_dry', 7, 126000, 'washing', day(-1), day(1), null);
-  ins.run('Chị Hạnh', '0901000444', 'wash_dry', 5, 100000, 'received', day(0), day(2), null);
+  ins.run('Chị Hạnh', '0901000444', 'wash_dry', 5, 90000, 'received', day(0), day(2), null);
 }
 
 function send(res, code, data) {
@@ -56,7 +56,7 @@ function calc(service, weight) {
   if (service == 'wash_dry') p = 20000;
   if (service == 'wash_iron') p = 30000;
   var t = p * weight;
-  if (weight > 5) t = t - t * 0.1;
+  if (weight >= 5) t = t - t * 0.1;
   return Math.round(t);
 }
 
